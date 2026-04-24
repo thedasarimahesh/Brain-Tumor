@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI-powered brain tumor detection system using deep learning">
+    <title>Brain Tumor Detection | AI Medical Imaging</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <svg class="brain-icon" width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2C10.8954 2 10 2.89543 10 4C10 4.55228 9.55228 5 9 5C7.89543 5 7 5.89543 7 7C7 7.55228 6.55228 8 6 8C4.89543 8 4 8.89543 4 10C4 11.1046 4.89543 12 6 12C6.55228 12 7 12.4477 7 13C7 14.1046 7.89543 15 9 15C9.55228 15 10 15.4477 10 16C10 17.1046 10.8954 18 12 18C13.1046 18 14 17.1046 14 16C14 15.4477 14.4477 15 15 15C16.1046 15 17 14.1046 17 13C17 12.4477 17.4477 12 18 12C19.1046 12 20 11.1046 20 10C20 8.89543 19.1046 8 18 8C17.4477 8 17 7.55228 17 7C17 5.89543 16.1046 5 15 5C14.4477 5 14 4.55228 14 4C14 2.89543 13.1046 2 12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12 18V22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M9 9.5C9 9.5 9.5 10 10.5 10C11.5 10 12 9.5 12 9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        <path d="M15 9.5C15 9.5 14.5 10 13.5 10C12.5 10 12 9.5 12 9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                    <div class="logo-text">
+                        <h1>Brain Tumor Detection</h1>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            
+            <!-- Upload Section -->
+            <section class="upload-section">
+                <h2 class="section-title">Upload Brain MRI Scan</h2>
+                <p class="section-description">Upload an MRI image to analyze for potential brain tumors</p>
+                
+                <div class="upload-area" id="dropZone">
+                    <input type="file" id="fileInput" accept="image/jpeg,image/jpg,image/png" hidden>
+                    
+                    <div class="upload-icon">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 15V3M12 3L8 7M12 3L16 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M2 17L2 19C2 20.1046 2.89543 21 4 21L20 21C21.1046 21 22 20.1046 22 19V17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    
+                    <p class="upload-text"><strong>Click to upload</strong> or drag and drop</p>
+                    <p class="upload-hint">Supported formats: JPG, JPEG, PNG (Max 10MB)</p>
+                </div>
+                
+                <!-- Image Preview -->
+                <div class="preview-container" id="previewContainer" style="display: none;">
+                    <div class="preview-header">
+                        <h3>Preview</h3>
+                        <button class="btn-remove" id="removeBtn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                            Remove
+                        </button>
+                    </div>
+                    <img id="previewImage" src="" alt="Preview" class="preview-image">
+                </div>
+                
+                <button class="btn btn-primary" id="analyzeBtn" disabled>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/>
+                        <path d="M21 21L16.65 16.65" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    Analyze Scan
+                </button>
+            </section>
+            
+            <!-- Results Section -->
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <h2 class="section-title">Analysis Results</h2>
+                
+                <div class="results-card">
+                    <div class="result-header">
+                        <span class="status-badge" id="statusBadge">No Tumor</span>
+                        <span class="confidence-label">Confidence</span>
+                    </div>
+                    
+                    <div class="diagnosis-container">
+                        <div class="diagnosis-icon" id="diagnosisIcon">
+                            <!-- Icon will be inserted by JavaScript -->
+                        </div>
+                        <h3 class="diagnosis-text" id="diagnosisText">No Tumor Detected</h3>
+                    </div>
+                    
+                    <!-- Confidence Meter -->
+                    <div class="confidence-container">
+                        <div class="confidence-bar-track">
+                            <div class="confidence-bar-fill" id="confidenceBar"></div>
+                        </div>
+                        <p class="confidence-value" id="confidenceValue">0%</p>
+                    </div>
+                    
+                    <!-- Warning Message -->
+                    <div class="warning-message" id="warningMessage" style="display: none;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 9V13M12 17H12.01M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        <span id="warningText"></span>
+                    </div>
+                    
+                    <!-- Disclaimer -->
+                    <div class="disclaimer">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                            <path d="M12 8V12M12 16H12.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        <p><strong>Disclaimer:</strong> This tool is for educational purposes only and should not be used for clinical diagnosis. Always consult a qualified medical professional.</p>
+                    </div>
+                    
+                    <button class="btn btn-secondary" id="newScanBtn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M4 12C4 16.4183 7.58172 20 12 20C16.4183 20 20 16.4183 20 12C20 7.58172 16.4183 4 12 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M4 12L7 9M4 12L7 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        Analyze Another Scan
+                    </button>
+                </div>
+            </section>
+            
+        </div>
+    </main>
+    
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p class="loading-text">Analyzing MRI Scan...</p>
+            <p class="loading-subtext">This may take a few moments</p>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Brain Tumor Detection System. For educational purposes only.</p>
+        </div>
+    </footer>
+    
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
